@@ -92,6 +92,7 @@ struct MarsTime {
 
     // Analysis
     EntryType_t<decltype(ANOFFSET)> anoffset;
+    EntryType_t<decltype(OBSCUTOFF)> obscutoff;
 
     // Hindcast/reforecast dates...
     EntryType_t<decltype(HDATE)> hdate;
@@ -103,7 +104,7 @@ struct MarsTime {
 
     static constexpr std::string_view record_name_ = "mars-time";
     static constexpr auto record_entries_
-        = std::make_tuple(DATE, TIME, STEP, ANOFFSET, HDATE, REFDATE, FCMONTH, FCPERIOD);
+        = std::make_tuple(DATE, TIME, STEP, ANOFFSET, OBSCUTOFF, HDATE, REFDATE, FCMONTH, FCPERIOD);
 };
 
 

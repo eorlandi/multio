@@ -115,6 +115,12 @@ constexpr auto ANOFFSET =
         .tagOptional()
         .withAccessor([](auto&& v) { return &v.anoffset; });
 
+// Observation cutoff (HHMM) of the extending-window DA stream xwda
+constexpr auto OBSCUTOFF =
+    EntryDef<std::int64_t>{"obscutoff"}
+        .tagOptional()
+        .withAccessor([](auto&& v) { return &v.obscutoff; });
+
 constexpr auto HDATE =
     EntryDef<std::int64_t>{"hdate"}
         .tagOptional()

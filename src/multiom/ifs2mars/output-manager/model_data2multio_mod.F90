@@ -22,6 +22,7 @@ MODULE MODEL_DATA2MULTIO_MOD
   USE :: DATAKINDS_DEF_MOD,          ONLY: JPIB_K
   USE :: DATAKINDS_DEF_MOD,          ONLY: JPIM_K
   USE :: ENUMERATORS_MOD,            ONLY: UNDEF_PARAM_E
+  USE :: ENUMERATORS_MOD,            ONLY: STREAM_XWDA_E
   USE :: IFS_PAR_MOD,                ONLY: PROC_TOPO_T
   USE :: IFS_PAR_MOD,                ONLY: MODEL_PAR_T
   USE :: PROFILE_MOD,                ONLY: PROFILE_T
@@ -1914,6 +1915,12 @@ IMPLICIT NONE
     ! Fill multio metadata
     PP_TRYCALL(ERRFLAG_FILL_METADATA) MULTIO_FILL_MARS_METADATA( IN_MSG, IN_PAR, MIOMD, HOOKS )
 
+    ! Extending Window DA: observation cutoff (MARS obscutoff, GRIB2 hours/minutesAfterDataCutoff)
+    IF ( IN_MSG%STREAM .EQ. STREAM_XWDA_E .AND. THIS%MODEL_PAR_%SIM_%NOBSCUTOFF .GE. 0_JPIB_K ) THEN
+      ERR = MIOMD%SET( 'obscutoff', THIS%MODEL_PAR_%SIM_%NOBSCUTOFF )
+      PP_DEBUG_CRITICAL_COND_THROW(ERR.NE.MULTIO_SUCCESS, ERRFLAG_UNABLE_TO_WRITE_MULTIO_METADATA)
+    ENDIF
+
     ! If needed handle the missing values
     IF ( YDMSG%NUNDF_ .GT. 0 ) THEN
       ERR = MIOMD%SET( 'misc-bitmapPresent', 1_JPIB_K )
@@ -2182,6 +2189,12 @@ IMPLICIT NONE
 
     ! Fill multio metadata
     PP_TRYCALL(ERRFLAG_FILL_METADATA) MULTIO_FILL_MARS_METADATA( IN_MSG, IN_PAR, MIOMD, HOOKS )
+
+    ! Extending Window DA: observation cutoff (MARS obscutoff, GRIB2 hours/minutesAfterDataCutoff)
+    IF ( IN_MSG%STREAM .EQ. STREAM_XWDA_E .AND. THIS%MODEL_PAR_%SIM_%NOBSCUTOFF .GE. 0_JPIB_K ) THEN
+      ERR = MIOMD%SET( 'obscutoff', THIS%MODEL_PAR_%SIM_%NOBSCUTOFF )
+      PP_DEBUG_CRITICAL_COND_THROW(ERR.NE.MULTIO_SUCCESS, ERRFLAG_UNABLE_TO_WRITE_MULTIO_METADATA)
+    ENDIF
 
     ! If needed handle the missing values
     IF ( YDMSG%NUNDF_ .GT. 0 ) THEN
@@ -2452,6 +2465,12 @@ IMPLICIT NONE
 
     ! Fill multio metadata
     PP_TRYCALL(ERRFLAG_FILL_METADATA) MULTIO_FILL_MARS_METADATA( IN_MSG, IN_PAR, MIOMD, HOOKS )
+
+    ! Extending Window DA: observation cutoff (MARS obscutoff, GRIB2 hours/minutesAfterDataCutoff)
+    IF ( IN_MSG%STREAM .EQ. STREAM_XWDA_E .AND. THIS%MODEL_PAR_%SIM_%NOBSCUTOFF .GE. 0_JPIB_K ) THEN
+      ERR = MIOMD%SET( 'obscutoff', THIS%MODEL_PAR_%SIM_%NOBSCUTOFF )
+      PP_DEBUG_CRITICAL_COND_THROW(ERR.NE.MULTIO_SUCCESS, ERRFLAG_UNABLE_TO_WRITE_MULTIO_METADATA)
+    ENDIF
 
     ! If needed handle the missing values
     IF ( YDMSG%NUNDF_ .GT. 0 ) THEN
@@ -2726,6 +2745,12 @@ IMPLICIT NONE
 
     ! Fill multio metadata
     PP_TRYCALL(ERRFLAG_FILL_METADATA) MULTIO_FILL_MARS_METADATA( IN_MSG, IN_PAR, MIOMD, HOOKS )
+
+    ! Extending Window DA: observation cutoff (MARS obscutoff, GRIB2 hours/minutesAfterDataCutoff)
+    IF ( IN_MSG%STREAM .EQ. STREAM_XWDA_E .AND. THIS%MODEL_PAR_%SIM_%NOBSCUTOFF .GE. 0_JPIB_K ) THEN
+      ERR = MIOMD%SET( 'obscutoff', THIS%MODEL_PAR_%SIM_%NOBSCUTOFF )
+      PP_DEBUG_CRITICAL_COND_THROW(ERR.NE.MULTIO_SUCCESS, ERRFLAG_UNABLE_TO_WRITE_MULTIO_METADATA)
+    ENDIF
 
     ! If needed handle the missing values
     IF ( YDMSG%NUNDF_ .GT. 0 ) THEN
